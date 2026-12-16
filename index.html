@@ -58,7 +58,7 @@ code { background:var(--sand); padding:1px 5px; border-radius:4px; font-size:13p
 
 <div class="scores">
   <div class="score"><b>4 / 12 → 7 / 12</b><span>control questions answered correctly</span></div>
-  <div class="score"><b>3 / 6 → 6 / 6</b><span>held-out questions, run once</span></div>
+  <div class="score"><b>3 / 6 → 6 / 6</b><span>held-out questions, written before the final tuning</span></div>
   <div class="score"><b>6 / 9</b><span>control questions where the right document was in the top 3</span></div>
 </div>
 
@@ -319,8 +319,8 @@ code { background:var(--sand); padding:1px 5px; border-radius:4px; font-size:13p
 </tr>
 </tbody></table>
 
-<h2>Held-out questions: written first, run once</h2>
-<p class="lede">These six were written at the same time as the build and never used to tune the retriever, the thresholds or the questions.</p>
+<h2>Held-out questions: written up front, scored at the end</h2>
+<p class="lede">These six were written with the build and never used to set the abstain floor, which came from the practice questions alone. Their results were visible during the last round of fixes, so read 6/6 as a development number rather than a blind one.</p>
 <table><thead><tr><th>Id</th><th>Question and answer key</th><th>Baseline</th><th>Improved</th></tr></thead><tbody>
 <tr>
   <td class="qid">H1</td>
