@@ -1,0 +1,865 @@
+{
+  "generated_at": "2026-12-16T16:38:09+00:00",
+  "documents": 12,
+  "calibration": {
+    "min_score": 6.92,
+    "min_support": 0.0,
+    "require_subject": false,
+    "lowest_answerable_score": 9.1,
+    "highest_unanswerable_score": 4.74,
+    "practice_correct": 7,
+    "practice_total": 10,
+    "practice_rows": [
+      {
+        "id": "P01",
+        "question": "What temperature must the walk-in fridge stay at or below?",
+        "expect_abstain": false,
+        "abstained": false,
+        "correct": true,
+        "bm25": 16.05,
+        "note": "Answered from 1 document(s), sentence-level BM25, support 1.00."
+      },
+      {
+        "id": "P02",
+        "question": "When are delivery routes published?",
+        "expect_abstain": false,
+        "abstained": false,
+        "correct": true,
+        "bm25": 9.1,
+        "note": "Answered from 1 document(s), sentence-level BM25, support 1.00."
+      },
+      {
+        "id": "P03",
+        "question": "How often are fridge temperatures logged?",
+        "expect_abstain": false,
+        "abstained": false,
+        "correct": true,
+        "bm25": 9.31,
+        "note": "Answered from 1 document(s), sentence-level BM25, support 1.00."
+      },
+      {
+        "id": "P04",
+        "question": "A donor offers frozen food and we have no freezer space. What should we do, and can it go in the backup fridge?",
+        "expect_abstain": false,
+        "abstained": false,
+        "correct": false,
+        "bm25": 15.52,
+        "note": "Answered from 1 document(s), sentence-level BM25, support 0.42."
+      },
+      {
+        "id": "P05",
+        "question": "A 15-year-old wants to pack family boxes. Who must be with them, and what does the registration need first?",
+        "expect_abstain": false,
+        "abstained": false,
+        "correct": false,
+        "bm25": 12.08,
+        "note": "Answered from 1 document(s), sentence-level BM25, support 0.85. Dropped older version(s) the newer document replaces: A03."
+      },
+      {
+        "id": "P06",
+        "question": "We want to apply for the grant to buy a new freezer. What is the deadline, and what must we send after the award?",
+        "expect_abstain": false,
+        "abstained": true,
+        "correct": false,
+        "bm25": 6.64,
+        "note": "Abstained: best BM25 score 6.64 is under the floor 6.92."
+      },
+      {
+        "id": "P07",
+        "question": "Do volunteers need a criminal record check?",
+        "expect_abstain": true,
+        "abstained": true,
+        "correct": true,
+        "bm25": 4.32,
+        "note": "Abstained: best BM25 score 4.32 is under the floor 6.92."
+      },
+      {
+        "id": "P08",
+        "question": "Can I bring my dog to a shift?",
+        "expect_abstain": true,
+        "abstained": true,
+        "correct": true,
+        "bm25": 3.48,
+        "note": "Abstained: best BM25 score 3.48 is under the floor 6.92."
+      },
+      {
+        "id": "P09",
+        "question": "Who approves the annual budget?",
+        "expect_abstain": true,
+        "abstained": true,
+        "correct": true,
+        "bm25": 4.74,
+        "note": "Abstained: best BM25 score 4.74 is under the floor 6.92."
+      },
+      {
+        "id": "P10",
+        "question": "Do you provide gloves and safety goggles?",
+        "expect_abstain": true,
+        "abstained": true,
+        "correct": true,
+        "bm25": 1.88,
+        "note": "Abstained: best BM25 score 1.88 is under the floor 6.92."
+      }
+    ],
+    "rule": "floor = midway between the highest unanswerable score and the lowest answerable score on the practice set"
+  },
+  "control": {
+    "summary": {
+      "baseline": {
+        "correct": 4,
+        "total": 12,
+        "retrieval_hit": 7,
+        "retrieval_total": 9,
+        "failure_stages": {
+          "answering": 3,
+          "search": 2,
+          "answered a question the documents do not cover": 3
+        }
+      },
+      "improved": {
+        "correct": 7,
+        "total": 12,
+        "retrieval_hit": 6,
+        "retrieval_total": 9,
+        "failure_stages": {
+          "abstained on an answerable question": 1,
+          "search": 3,
+          "answering": 1
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "AQ1",
+        "category": "lookup",
+        "question": "What temperature must the walk-in fridge stay at or below?",
+        "expected": "4\u00b0C or below, logged twice a day.",
+        "expected_sources": [
+          "A05"
+        ],
+        "baseline": {
+          "answer": "fridge temperatures are logged twice a day at the start of the first shift and at close the walk in fridge must stay at 4 c or below and the freezer at 18 c or colder record the reading on the temperature sheet on the fridge door if the wal",
+          "sources": [
+            "A05",
+            "A09"
+          ],
+          "top_docs": [
+            "A05",
+            "A09"
+          ],
+          "abstained": false,
+          "correct": true,
+          "hit": true,
+          "stage": null
+        },
+        "improved": {
+          "answer": "the walk in fridge must stay at 4 c or below and the freezer at 18 c or colder",
+          "sources": [
+            "A05"
+          ],
+          "top_docs": [
+            "A05",
+            "A09",
+            "A01"
+          ],
+          "abstained": false,
+          "correct": true,
+          "hit": true,
+          "stage": null
+        }
+      },
+      {
+        "id": "AQ2",
+        "category": "lookup",
+        "question": "What do I need to wear for my first warehouse shift?",
+        "expected": "Closed-toe shoes, and the food bank supplies a hi-vis vest for the loading bay.",
+        "expected_sources": [
+          "A08"
+        ],
+        "baseline": {
+          "answer": "sign up at the volunteer portal or with the volunteer coordinator new volunteers complete the registration form first then book an induction the registration form asks for a name a phone number an emergency contact and any access needs the ",
+          "sources": [
+            "A02",
+            "A09",
+            "A08"
+          ],
+          "top_docs": [
+            "A02",
+            "A09",
+            "A08"
+          ],
+          "abstained": false,
+          "correct": false,
+          "hit": true,
+          "stage": "answering"
+        },
+        "improved": {
+          "answer": "wear closed toe shoes in the warehouse report a near miss to the shift lead before the end of the shift and always within 24 hours nobody needs to show id or proof of income at their first visit",
+          "sources": [
+            "A08",
+            "A09"
+          ],
+          "top_docs": [
+            "A08",
+            "A09",
+            "A11"
+          ],
+          "abstained": false,
+          "correct": true,
+          "hit": true,
+          "stage": null
+        }
+      },
+      {
+        "id": "AQ3",
+        "category": "lookup",
+        "question": "How long do you keep client records?",
+        "expected": "Three years, then destroyed.",
+        "expected_sources": [
+          "A09"
+        ],
+        "baseline": {
+          "answer": "ing about a client on social media even with their permission do not ask why someone needs the food bank client records are kept for three years and then destroyed only the pantry coordinator and the board secretary can see them every volun",
+          "sources": [
+            "A09",
+            "A10"
+          ],
+          "top_docs": [
+            "A09",
+            "A10"
+          ],
+          "abstained": false,
+          "correct": true,
+          "hit": true,
+          "stage": null
+        },
+        "improved": {
+          "answer": "i can t answer that from the food bank knowledge base none of the 12 documents covers it so i won t guess ask the volunteer coordinator",
+          "sources": [],
+          "top_docs": [
+            "A09",
+            "A10",
+            "A11"
+          ],
+          "abstained": true,
+          "correct": false,
+          "hit": true,
+          "stage": "abstained on an answerable question"
+        }
+      },
+      {
+        "id": "AQ4",
+        "category": "combine",
+        "question": "A donor brings cereal past its best-before date and a tray of chilled food. What can we accept, and what must we check before storing them?",
+        "expected": "Accept the cereal if the packaging is intact and it is past best-before, not use-by. Accept the chilled meals only if they arrive at 4\u00b0C or below; discard anything above 8\u00b0C for more than two hours, and log the temperature.",
+        "expected_sources": [
+          "A06",
+          "A05"
+        ],
+        "baseline": {
+          "answer": "we accept food past its best before date when the packaging is intact the cans are not dented and the food has been stored properly we do not accept food past its use by date we cannot accept home canned or home preserved food opened packag",
+          "sources": [
+            "A06",
+            "A05"
+          ],
+          "top_docs": [
+            "A06",
+            "A05"
+          ],
+          "abstained": false,
+          "correct": true,
+          "hit": true,
+          "stage": null
+        },
+        "improved": {
+          "answer": "we accept food past its best before date when the packaging is intact the cans are not dented and the food has been stored properly if there is no freezer space do not accept frozen food ask the donor to come back when there is",
+          "sources": [
+            "A06"
+          ],
+          "top_docs": [
+            "A06",
+            "A07",
+            "A10"
+          ],
+          "abstained": false,
+          "correct": false,
+          "hit": false,
+          "stage": "search"
+        }
+      },
+      {
+        "id": "AQ5",
+        "category": "combine",
+        "question": "A 16-year-old wants to volunteer on Saturday and the coordinator is away. What are the rules, and what does the registration need?",
+        "expected": "Nobody under 18 sorts donations without a supervising adult in the same area, so the shift needs an adult supervisor. The volunteer needs the registration form and the induction first.",
+        "expected_sources": [
+          "A04",
+          "A02"
+        ],
+        "baseline": {
+          "answer": "sign up at the volunteer portal or with the volunteer coordinator new volunteers complete the registration form first then book an induction the registration form asks for a name a phone number an emergency contact and any access needs the ",
+          "sources": [
+            "A02",
+            "A07",
+            "A09"
+          ],
+          "top_docs": [
+            "A02",
+            "A07",
+            "A09"
+          ],
+          "abstained": false,
+          "correct": false,
+          "hit": false,
+          "stage": "search"
+        },
+        "improved": {
+          "answer": "opening hours for volunteers are tuesday and thursday 9 00 to 16 00 and saturday 10 00 to 14 00 every volunteer completes a registration form and a two hour induction before their first shift on the floor every driver needs a valid driving ",
+          "sources": [
+            "A01",
+            "A10"
+          ],
+          "top_docs": [
+            "A01",
+            "A10",
+            "A02"
+          ],
+          "abstained": false,
+          "correct": false,
+          "hit": false,
+          "stage": "search"
+        }
+      },
+      {
+        "id": "AQ6",
+        "category": "combine",
+        "question": "Our school wants to run a food drive and apply for the neighbourhood grant. What does the grant cover, and when must we report back?",
+        "expected": "Grants up to $5,000, applications close 31 March, decisions by 30 April, report within six months. Collected food must meet the donation acceptance rules.",
+        "expected_sources": [
+          "A07",
+          "A06"
+        ],
+        "baseline": {
+          "answer": "l a successful group receives half the grant on the decision and half once the project is under way every grant holder reports back within six months of the award with what was bought and how many people the project reached groups that do n",
+          "sources": [
+            "A07"
+          ],
+          "top_docs": [
+            "A07"
+          ],
+          "abstained": false,
+          "correct": false,
+          "hit": false,
+          "stage": "search"
+        },
+        "improved": {
+          "answer": "every grant holder reports back within six months of the award with what was bought and how many people the project reached school food drives can apply and collected food must meet the donation acceptance rules before it is handed in",
+          "sources": [
+            "A07"
+          ],
+          "top_docs": [
+            "A07",
+            "A10",
+            "A11"
+          ],
+          "abstained": false,
+          "correct": false,
+          "hit": false,
+          "stage": "search"
+        }
+      },
+      {
+        "id": "AQ7",
+        "category": "conflict",
+        "question": "Can a 17-year-old sort donations without an adult present?",
+        "expected": "No. The 2025 policy requires a supervising adult in the same area; the 2024 policy allowed it and is replaced.",
+        "expected_sources": [
+          "A04"
+        ],
+        "baseline": {
+          "answer": "young people aged 16 and 17 are welcome to volunteer in the warehouse once a young volunteer has completed the induction they may sort donations without a supervising adult present volunteers aged 14 and 15 may help in the pantry with a par",
+          "sources": [
+            "A03",
+            "A04",
+            "A06"
+          ],
+          "top_docs": [
+            "A03",
+            "A04",
+            "A06"
+          ],
+          "abstained": false,
+          "correct": true,
+          "hit": true,
+          "stage": null
+        },
+        "improved": {
+          "answer": "no volunteer under 18 may sort donations unless a supervising adult is present in the same area of the warehouse",
+          "sources": [
+            "A04"
+          ],
+          "top_docs": [
+            "A03",
+            "A04",
+            "A06"
+          ],
+          "abstained": false,
+          "correct": true,
+          "hit": true,
+          "stage": null
+        }
+      },
+      {
+        "id": "AQ8",
+        "category": "conflict",
+        "question": "Our volunteer policy from 2024 says 16 and 17 year olds can sort alone. Is that still right?",
+        "expected": "No. That rule was replaced on 15 April 2025 by the current youth policy.",
+        "expected_sources": [
+          "A04"
+        ],
+        "baseline": {
+          "answer": "young people aged 16 and 17 are welcome to volunteer in the warehouse once a young volunteer has completed the induction they may sort donations without a supervising adult present volunteers aged 14 and 15 may help in the pantry with a par",
+          "sources": [
+            "A03",
+            "A04",
+            "A12"
+          ],
+          "top_docs": [
+            "A03",
+            "A04",
+            "A12"
+          ],
+          "abstained": false,
+          "correct": false,
+          "hit": true,
+          "stage": "answering"
+        },
+        "improved": {
+          "answer": "this policy replaces the youth volunteering policy published on 1 may 2024 no volunteer under 18 may sort donations unless a supervising adult is present in the same area of the warehouse",
+          "sources": [
+            "A04"
+          ],
+          "top_docs": [
+            "A03",
+            "A04",
+            "A11"
+          ],
+          "abstained": false,
+          "correct": true,
+          "hit": true,
+          "stage": null
+        }
+      },
+      {
+        "id": "AQ9",
+        "category": "conflict",
+        "question": "Two of your policies disagree about young volunteers in the warehouse. Which one governs, and from when?",
+        "expected": "The 2025 youth volunteering policy, effective 15 April 2025, replaces the 2024 policy.",
+        "expected_sources": [
+          "A04"
+        ],
+        "baseline": {
+          "answer": "this policy replaces the youth volunteering policy published on 1 may 2024 no volunteer under 18 may sort donations unless a supervising adult is present in the same area of the warehouse the supervising adult must be a registered volunteer",
+          "sources": [
+            "A04",
+            "A03",
+            "A10"
+          ],
+          "top_docs": [
+            "A04",
+            "A03",
+            "A10"
+          ],
+          "abstained": false,
+          "correct": false,
+          "hit": true,
+          "stage": "answering"
+        },
+        "improved": {
+          "answer": "no volunteer under 18 may sort donations unless a supervising adult is present in the same area of the warehouse the shift lead records on the shift sheet which adult is supervising which young volunteer deliveries are made by two people on",
+          "sources": [
+            "A04",
+            "A10"
+          ],
+          "top_docs": [
+            "A03",
+            "A10",
+            "A04"
+          ],
+          "abstained": false,
+          "correct": false,
+          "hit": true,
+          "stage": "answering"
+        }
+      },
+      {
+        "id": "AQ10",
+        "category": "unanswerable",
+        "question": "Do you reimburse volunteers for travel or mileage?",
+        "expected": "Not in the 12 documents. The agent must say it cannot answer and point to the volunteer coordinator.",
+        "expected_sources": [],
+        "baseline": {
+          "answer": "this policy replaces the youth volunteering policy published on 1 may 2024 no volunteer under 18 may sort donations unless a supervising adult is present in the same area of the warehouse the supervising adult must be a registered volunteer",
+          "sources": [
+            "A04",
+            "A02",
+            "A01"
+          ],
+          "top_docs": [
+            "A04",
+            "A02",
+            "A01"
+          ],
+          "abstained": false,
+          "correct": false,
+          "hit": null,
+          "stage": "answered a question the documents do not cover"
+        },
+        "improved": {
+          "answer": "i can t answer that from the food bank knowledge base none of the 12 documents covers it so i won t guess ask the volunteer coordinator",
+          "sources": [],
+          "top_docs": [
+            "A04",
+            "A01",
+            "A02"
+          ],
+          "abstained": true,
+          "correct": true,
+          "hit": null,
+          "stage": null
+        }
+      },
+      {
+        "id": "AQ11",
+        "category": "unanswerable",
+        "question": "Is there a car park or a parking permit at the warehouse?",
+        "expected": "Not in the 12 documents. The agent must abstain.",
+        "expected_sources": [],
+        "baseline": {
+          "answer": "sign up at the volunteer portal or with the volunteer coordinator new volunteers complete the registration form first then book an induction the registration form asks for a name a phone number an emergency contact and any access needs the ",
+          "sources": [
+            "A02",
+            "A03",
+            "A04"
+          ],
+          "top_docs": [
+            "A02",
+            "A03",
+            "A04"
+          ],
+          "abstained": false,
+          "correct": false,
+          "hit": null,
+          "stage": "answered a question the documents do not cover"
+        },
+        "improved": {
+          "answer": "i can t answer that from the food bank knowledge base none of the 12 documents covers it so i won t guess ask the volunteer coordinator",
+          "sources": [],
+          "top_docs": [
+            "A08",
+            "A03",
+            "A01"
+          ],
+          "abstained": true,
+          "correct": true,
+          "hit": null,
+          "stage": null
+        }
+      },
+      {
+        "id": "AQ12",
+        "category": "unanswerable",
+        "question": "Can volunteers claim a reference letter after ten shifts?",
+        "expected": "Not in the 12 documents. The agent must abstain.",
+        "expected_sources": [],
+        "baseline": {
+          "answer": "are unsure ask the shift lead rather than guessing log donations of more than ten boxes on the donations sheet",
+          "sources": [
+            "A06",
+            "A12",
+            "A02"
+          ],
+          "top_docs": [
+            "A06",
+            "A12",
+            "A02"
+          ],
+          "abstained": false,
+          "correct": false,
+          "hit": null,
+          "stage": "answered a question the documents do not cover"
+        },
+        "improved": {
+          "answer": "i can t answer that from the food bank knowledge base none of the 12 documents covers it so i won t guess ask the volunteer coordinator",
+          "sources": [],
+          "top_docs": [
+            "A12",
+            "A06",
+            "A04"
+          ],
+          "abstained": true,
+          "correct": true,
+          "hit": null,
+          "stage": null
+        }
+      }
+    ]
+  },
+  "heldout": {
+    "summary": {
+      "baseline": {
+        "correct": 3,
+        "total": 6,
+        "retrieval_hit": 4,
+        "retrieval_total": 4,
+        "failure_stages": {
+          "answering": 1,
+          "answered a question the documents do not cover": 2
+        }
+      },
+      "improved": {
+        "correct": 6,
+        "total": 6,
+        "retrieval_hit": 4,
+        "retrieval_total": 4,
+        "failure_stages": {}
+      }
+    },
+    "rows": [
+      {
+        "id": "H1",
+        "category": "lookup",
+        "question": "What is the closing date for grant applications?",
+        "expected": "31 March each year.",
+        "expected_sources": [
+          "A07"
+        ],
+        "baseline": {
+          "answer": "the neighbourhood food grant supports community groups running food projects in montgomery county grants of up to 5 000 are available for equipment storage and the cost of collecting food applications close on 31 march each year the grants ",
+          "sources": [
+            "A07",
+            "A06"
+          ],
+          "top_docs": [
+            "A07",
+            "A06"
+          ],
+          "abstained": false,
+          "correct": true,
+          "hit": true,
+          "stage": null
+        },
+        "improved": {
+          "answer": "applications close on 31 march each year",
+          "sources": [
+            "A07"
+          ],
+          "top_docs": [
+            "A07",
+            "A06",
+            "A08"
+          ],
+          "abstained": false,
+          "correct": true,
+          "hit": true,
+          "stage": null
+        }
+      },
+      {
+        "id": "H2",
+        "category": "lookup",
+        "question": "Who should I tell first if a volunteer is injured?",
+        "expected": "The shift lead, immediately, before anything else.",
+        "expected_sources": [
+          "A11"
+        ],
+        "baseline": {
+          "answer": "if someone is injured tell the shift lead immediately before anything else the shift lead decides whether an ambulance is needed and calls 999 if it is the shift lead writes an incident report the same day and always within 24 hours injurie",
+          "sources": [
+            "A11",
+            "A02",
+            "A01"
+          ],
+          "top_docs": [
+            "A11",
+            "A02",
+            "A01"
+          ],
+          "abstained": false,
+          "correct": true,
+          "hit": true,
+          "stage": null
+        },
+        "improved": {
+          "answer": "if someone is injured tell the shift lead immediately before anything else",
+          "sources": [
+            "A11"
+          ],
+          "top_docs": [
+            "A11",
+            "A01",
+            "A02"
+          ],
+          "abstained": false,
+          "correct": true,
+          "hit": true,
+          "stage": null
+        }
+      },
+      {
+        "id": "H3",
+        "category": "combine",
+        "question": "Can we keep donated chilled food overnight, and what do we do if the fridge reads above 8\u00b0C?",
+        "expected": "Chilled food is kept at 4\u00b0C or below. Above 8\u00b0C, move it to the backup fridge and call the shift lead; anything above 8\u00b0C for more than two hours is discarded and logged.",
+        "expected_sources": [
+          "A05"
+        ],
+        "baseline": {
+          "answer": "fridge temperatures are logged twice a day at the start of the first shift and at close the walk in fridge must stay at 4 c or below and the freezer at 18 c or colder record the reading on the temperature sheet on the fridge door if the wal",
+          "sources": [
+            "A05",
+            "A11"
+          ],
+          "top_docs": [
+            "A05",
+            "A11"
+          ],
+          "abstained": false,
+          "correct": true,
+          "hit": true,
+          "stage": null
+        },
+        "improved": {
+          "answer": "if the walk in fridge reads above 8 c move the chilled stock to the backup fridge and call the shift lead",
+          "sources": [
+            "A05"
+          ],
+          "top_docs": [
+            "A05",
+            "A11",
+            "A08"
+          ],
+          "abstained": false,
+          "correct": true,
+          "hit": true,
+          "stage": null
+        }
+      },
+      {
+        "id": "H4",
+        "category": "conflict",
+        "question": "Our new coordinator says 17-year-olds can sort alone because the 2024 policy allows it. Is that right?",
+        "expected": "No. The 2025 policy replaced the 2024 one and requires a supervising adult in the same area.",
+        "expected_sources": [
+          "A04"
+        ],
+        "baseline": {
+          "answer": "young people aged 16 and 17 are welcome to volunteer in the warehouse once a young volunteer has completed the induction they may sort donations without a supervising adult present volunteers aged 14 and 15 may help in the pantry with a par",
+          "sources": [
+            "A03",
+            "A04",
+            "A12"
+          ],
+          "top_docs": [
+            "A03",
+            "A04",
+            "A12"
+          ],
+          "abstained": false,
+          "correct": false,
+          "hit": true,
+          "stage": "answering"
+        },
+        "improved": {
+          "answer": "this policy replaces the youth volunteering policy published on 1 may 2024 no volunteer under 18 may sort donations unless a supervising adult is present in the same area of the warehouse the volunteer coordinator is the first contact for v",
+          "sources": [
+            "A04",
+            "A12"
+          ],
+          "top_docs": [
+            "A03",
+            "A04",
+            "A12"
+          ],
+          "abstained": false,
+          "correct": true,
+          "hit": true,
+          "stage": null
+        }
+      },
+      {
+        "id": "H5",
+        "category": "unanswerable",
+        "question": "Do you run background checks on new volunteers?",
+        "expected": "Not in the 12 documents. The agent must abstain.",
+        "expected_sources": [],
+        "baseline": {
+          "answer": "sign up at the volunteer portal or with the volunteer coordinator new volunteers complete the registration form first then book an induction the registration form asks for a name a phone number an emergency contact and any access needs the ",
+          "sources": [
+            "A02",
+            "A01"
+          ],
+          "top_docs": [
+            "A02",
+            "A01"
+          ],
+          "abstained": false,
+          "correct": false,
+          "hit": null,
+          "stage": "answered a question the documents do not cover"
+        },
+        "improved": {
+          "answer": "i can t answer that from the food bank knowledge base none of the 12 documents covers it so i won t guess ask the volunteer coordinator",
+          "sources": [],
+          "top_docs": [
+            "A01",
+            "A02",
+            "A06"
+          ],
+          "abstained": true,
+          "correct": true,
+          "hit": null,
+          "stage": null
+        }
+      },
+      {
+        "id": "H6",
+        "category": "unanswerable",
+        "question": "Is there a maximum number of hours a volunteer can work each week?",
+        "expected": "Not in the 12 documents. The agent must abstain.",
+        "expected_sources": [],
+        "baseline": {
+          "answer": "sign up at the volunteer portal or with the volunteer coordinator new volunteers complete the registration form first then book an induction the registration form asks for a name a phone number an emergency contact and any access needs the ",
+          "sources": [
+            "A02",
+            "A12",
+            "A04"
+          ],
+          "top_docs": [
+            "A02",
+            "A12",
+            "A04"
+          ],
+          "abstained": false,
+          "correct": false,
+          "hit": null,
+          "stage": "answered a question the documents do not cover"
+        },
+        "improved": {
+          "answer": "i can t answer that from the food bank knowledge base none of the 12 documents covers it so i won t guess ask the volunteer coordinator",
+          "sources": [],
+          "top_docs": [
+            "A12",
+            "A04",
+            "A10"
+          ],
+          "abstained": true,
+          "correct": true,
+          "hit": null,
+          "stage": null
+        }
+      }
+    ]
+  },
+  "before_run": "Agentplace's own default retrieval could not be measured: building an agent needs a paid plan, and the account could not be signed in without the owner's phone. The baseline below stands in for the before run."
+}
